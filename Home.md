@@ -1,5 +1,7 @@
 # AddonStub
-AddonStub is a simple, standalone, add-on stub that has been designed and coded to provide a consistent method to load standalone add-ons, including itself. You must be running the Wrathstone API (100026), or greater, for this add-on to function correctly.
+AddonStub is a simple, standalone, add-on stub that has been designed and coded to provide a consistent method to load standalone add-ons, including itself.  Because it is an add-on stub, it has been designed for use by developers rather than by users.
+
+WARNING: You must be running ESO game code for the Wrathstone API (100026), or greater, for this add-on to function correctly.
 ## What It Is
 AddonStub is a descendant of the ESOUI LibStub (r5) add-on which was derived from the World of Warcraft (WoW) LibStub add-on. Its structure should be familiar to anyone who knows how LibStub works; however, AddonStub does some things differently than LibStub does them and AddonStub does some things that LibStub does not do. Hawkeye1889 and I would like to thank everyone who helped us develop, test, and document this add-on.
 
