@@ -3,7 +3,7 @@ AddonStub is a simple, standalone, add-on stub that has been designed and coded 
 ## What It Is
 AddonStub is a descendant of the ESOUI LibStub (r5) add-on which was derived from the World of Warcraft (WoW) LibStub add-on. Its structure should be familiar to anyone who knows how LibStub works; however, AddonStub does some things differently than LibStub does them and AddonStub does some things that LibStub does not do. Hawkeye1889 and I would like to thank everyone who helped us develop, test, and document this add-on.
 
-"Standalone" means that AddonStub should not be embedded. Please load only one instance of AddonStub from the "/Addons" directory and use a "##DependsOn: AddonStub" directive in your add-on's manifest file to instruct the game to verify that an AddonStub exists and is running before the game loads your add-on.
+"Standalone" means that AddonStub should not be embedded. Please load only one instance of AddonStub from the "/Addons" directory and use a "##DependsOn: AddonStub" directive in the manifest file for your add-on to instruct the game to verify that a AddonStub exists and is running before the game loads your add-on.
 
 Do NOT embed an AddonStub folder within your add-on!
 
