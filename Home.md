@@ -35,7 +35,7 @@ library add-on. See http://www.wowace.com/wiki/LibStub for more information abou
 ## API Functions:
 ### Definitions:
 * Duplicate := Any add-on where the addonName in a control entry (e.g. _G["addonName"]) matches the addonName in the code (e.g. "addonName" or MAJOR). AddOnVersion numbers determine what happens next when duplicates are found.
-* MAJOR := Contains the "addonName" of this add-on enclosed in quotation marks.
+* MAJOR := Contains "AddonStub" which is the addonName of this add-on enclosed in quotation marks.
 * MINOR := Contains the AddOnVersion number for this add-on. 
 _Note: This number must exist in the add-on code and it must be the same as the number in the AddOnVersion: directive in the manifest file._
 ### AddonStub:Get( "addonName" )
@@ -51,7 +51,7 @@ addon, version := These return values indicate that the game is attempting to st
 * version := Contains the AddOnVersion number for the duplicate copy of "addonName". The add-on code must decide whether to: 
      * discard or fail the duplicate (code = control entry).
      * let the duplicate continue executing (code > control entry).
-     * fail the duplicate (code < control entry).
+     * fail the older version (code < control entry).
 ### AddonStub:New( "addonName", version )
 This function creates new or resets existing global control entries (e.g. _G[MAJOR]) for a given addonName. 
 The function creates new control entries whenever an add-on has never been started before; resets and reloads 
@@ -60,9 +60,7 @@ control entry; and fails all other start up attempts.
 #### Input:
 addon := string, name of the add-on (e.g. "AddonStub"). Between 1 and 64 alphanumeric characters long.
 
-version := positive integer between 1 and 2,147,483,647.  There are limited restrictions on the integer value; 
-however, there may be unexpected and/or undesired side-effects if the "version" number is not greater than its 
-predecessor.
+version := positive integer between 1 and 2,147,483,647.  There are limited restrictions on the integer value; however, there may be unexpected and/or undesired side-effects if the "version" number is not greater than its predecessor.
 #### Returns:
 nil, nil := These return values indicate that a global control entry for "addonName" already exists. AddonStub refuses
 	to start up add-ons with AddOnVersion numbers that are older than (lesser values) or duplicates of (equal values)
