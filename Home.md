@@ -27,7 +27,7 @@ Although AddonStub is small, it contains bootstrapping code to load itself plus 
 
 What is important to remember is this: The game has already loaded any add-on that invokes AddonStub _before_ AddonStub can perform any of its consistency checks; hence, the AddonStub consistency checks are being executed on behalf of an add-on that is already executing code and that running state is the primary reason why the default actions for duplicate add-on start up attempts detected by "AddonStub:New" are to fail the running add-on by using the .lua "error()" messaging interface.
 ## What It Needs
-AddonStub, because it is an add-on stub, does not depend on the existence or absence of any other add-on to perform its standalone add-on start up functions. There should be no "##DependsOn:" or "##OptionalDependsOn:" directives in its "AddonStub.txt" manifest file.
+AddonStub, because it is an add-on stub, does not depend on the existence or absence of any other add-on to perform its standalone add-on start up functions. There should be no "##DependsOn:" or "##OptionalDependsOn:" directives in a legitimate "AddonStub.txt" manifest file.
 ## History:
 * AddonStub is a descendant of the ESOUI LibStub (r5) add-on which was derived from the World of Warcraft (WoW) LibStub 
 library add-on. See http://www.wowace.com/wiki/LibStub for more information about the WoW LibStub.
