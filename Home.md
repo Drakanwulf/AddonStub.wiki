@@ -3,7 +3,7 @@ AddonStub is a simple, standalone, add-on stub that has been designed and coded 
 
 WARNING: You must be running ESO game code for the Wrathstone API (100026), or greater, for this add-on to function correctly.
 ## What It Is
-AddonStub is a descendant of the ESOUI LibStub (r5) add-on which was derived from the World of Warcraft (WoW) LibStub add-on. Its structure should be familiar to anyone who knows how LibStub works; however, AddonStub does some things differently than LibStub does them and AddonStub does some things that LibStub does not do. Hawkeye1889 and I would like to thank everyone who helped us develop, test, and document this add-on.
+AddonStub is a descendant of the ESOUI LibStub(r5) add-on which was derived from the World of Warcraft (WoW) LibStub add-on. Its structure should be familiar to those who know how LibStub works; however, AddonStub does some things differently than LibStub does them and AddonStub does some things that LibStub does not do.
 
 "Standalone" means that AddonStub should not be embedded. Please load only one instance of AddonStub from the "/Addons" directory and use a "##DependsOn: AddonStub" directive in the manifest file for your add-on to instruct the game to verify that a AddonStub exists and is running before the game loads your add-on.
 
@@ -26,12 +26,15 @@ Although AddonStub is small, it contains bootstrapping code to load itself plus 
 * AddonStub builds "manifest" tables for add-on control entries from their manifest file directives and from data returned by the "AddOnManager" and other game API functions.
 
 What is important to remember is this: The game has already loaded any add-on that invokes AddonStub _before_ AddonStub can perform any of its consistency checks; hence, the AddonStub consistency checks are being executed on behalf of an add-on that is already executing code and that running state is the primary reason why the default actions for duplicate add-on start up attempts detected by "AddonStub:New" are to fail the running add-on by using the .lua "error()" messaging interface.
+## What It Needs
+AddonStub, because it is an add-on stub, does not depend on the existence or absence of any other add-on to perform its standalone add-on start up functions. There should be no "##DependsOn:" or "##OptionalDependsOn:" directives in its "AddonStub.txt" manifest file.
 ## History:
 * AddonStub is a descendant of the ESOUI LibStub (r5) add-on which was derived from the World of Warcraft (WoW) LibStub 
 library add-on. See http://www.wowace.com/wiki/LibStub for more information about the WoW LibStub.
 * LibStub was developed for World of Warcraft and placed into the Public Domain by members of the WowAce community: Kaelten, Cladhaire, ckknight, Mikk, Ammo, Nevcairiel, and joshborke.
 * LibStub was ported from World of Warcraft and modified for use by Elder Scrolls Online by Seerah.
 * LibStub was maintained, modified and updated to support game loading and other changes by Seerah, and is currently maintained and modified by sirinsidiator.
+* We would like to thank everyone who helped us develop, test, and document this add-on.
 ## API Functions:
 ### Definitions:
 * Duplicate := Any add-on where the addonName in a control entry (e.g. _G["addonName"]) matches the addonName in the code (e.g. "addonName" or MAJOR). AddOnVersion numbers determine what happens next when duplicates are found.
