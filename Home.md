@@ -50,8 +50,8 @@ addon, version := These return values indicate that the game has loaded a duplic
 * addon := Contains a pointer to the global control entry for _G["addonName"].
 * version := Contains the AddOnVersion number for the duplicate. Your add-on code must decide whether to: 
     * discard or fail the duplicate (code = control entry).
-    * permit the duplicate to continue executing (code > control entry).
     * fail older, out-of-date duplicates (code < control entry).
+    * permit the duplicate to continue executing (code > control entry).
 ### AddonStub:New( "addonName", version )
 This function creates new or resets existing global control entries (e.g. _G[MAJOR]) for a given addonName. 
 The function creates new control entries whenever an add-on has never been started up before; resets and reloads 
