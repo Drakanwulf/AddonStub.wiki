@@ -154,4 +154,4 @@ assert( addon, "addonName: AddonStub failed to create a control entry!" )
 ... And add-on initialization continues on from here...
 ----------------------------------------------------------------------------------------------------------------------------------]]
 ```
-Your add-on code has the option to use either solution, or, you can opt to code something new and entirely different to handle your duplicate add-on start up attempt issues.
+Your add-on code has the option to use either solution, or, you can opt to code something new and entirely different to handle your duplicate add-on start up issues.
