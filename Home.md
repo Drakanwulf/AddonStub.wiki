@@ -11,74 +11,69 @@ Do NOT embed an AddonStub folder within your add-on!
 
 "Stub" means that AddonStub provides only an interface to help add-ons start up correctly and to prevent accidental attempts to load the same (or older) versions of an add-on multiple times.
 ## What It Does
-It appears that global (i.e. _G) add-on tables come into existence only when the game loads an add-on, any add-on, for your logged in character. Add-on tables may exist for other accounts and/or players in the game but add-on tables do not exist for your account nor for your characters until you log in and the game begins to load the add-on folders and files listed in your "/Addons" directory. See the "AddOnManager" set of API functions for more information.
+I do not know how accurate the following sentences are because little is written about the add-on loading process in the ESOUI wiki, but it appears that global (i.e. _G) add-on tables come into existence only when the game loads an add-on, any add-on, for your logged in account and character. Add-on tables may exist for other accounts and/or players in the game but add-on tables do not exist for your account nor for your characters until you log in and select a character to play. At this point, the game begins to load the add-on folders and files listed in your "/Addons" directory. See the "AddOnManager" set of API functions in the ESOUI game documentation for more information.
 
-The premise AddonStub bases its decisions upon is the presence or absence of global control entries that it creates on 
-behalf of the add-ons that it bootstraps; therefore, any add-on whose addonName (e.g. MAJOR) matches the addonName of a global control entry (e.g. _G[MAJOR]) is, by default, a potential attempt by the game to load a duplicate of an existing add-on. AddonStub uses the number from the AddOnVersion: directive in the Manifest file to determine what is, or is not, a duplicate.
+The premise AddonStub bases its decisions upon is the presence or absence of global control entries that AddonStub creates on behalf of the add-ons it starts up (i.e. bootstraps); therefore, any add-on whose addonName (e.g. MAJOR) matches the addonName of a global control entry (e.g. _G[MAJOR]) is, by default, an attempt by the game to load a duplicate of an existing add-on. AddonStub uses the number from the AddOnVersion: directive in the Manifest file to determine what is, or is not, a duplicate.
 
-Although AddonStub is small, it contains bootstrapping code to load itself plus two API functions that provide bootstrapping consistency checks to ensure that both AddonStub and your add-ons start up without problems.
+AddonStub contains bootstrapping code to load itself plus two API functions that provide add-on start up consistency checks to ensure that both AddonStub and the add-ons it starts up bootstrap without problems.
 * AddonStub creates new control entries whenever an add-on has not been loaded before.
-* AddonStub resets and reloads the data in existing control entries whenever their AddOnVersion numbers increase.
-* AddonStub fails older, out-of-date, add-ons whose AddonVersion number is smaller than their current control entry value.
-* AddonStub provides API returns that signal you to either initialize, discard, or fail duplicate attempts to start the same add-on again.
+* AddonStub resets and reloads the data in existing control enties whenever the AddOnVersion numbers are larger than the current control entry values.
+* AddonStub fails older, out-of-date, add-ons whose AddonVersion number is smaller than the current control entry values.
+* AddonStub API return values provide signals to either initialize, discard, or fail duplicate attempts to start the same add-on again.
 	* AddonStub:Get detects and returns the control entries for duplicate start up attempts by any add-on that the game loads. The code in your add-on decides whether to discard, process, or fail the duplicates.
 	* AddonStub:New returns existing control entries and their AddOnVersion numbers whenever it successfully creates new control entries or successfully resets, reloads and updates control entries for duplicate add-ons that are already running.
 * AddonStub builds "manifest" tables for add-on control entries from their manifest file directives and from data returned by the "AddOnManager" and other game API functions.
 
-What is important to remember is this: The game has already loaded any add-on that invokes AddonStub _before_ AddonStub can perform any of its consistency checks; hence, the AddonStub consistency checks are being executed on behalf of an add-on that is already executing code and that running state is the primary reason why the default actions for duplicate add-on start up attempts detected by "AddonStub:New" are to fail the running add-on by using the .lua "error()" messaging interface.
+What is important to remember is this: The game has already loaded any add-on that invokes AddonStub _before_ AddonStub can perform any of its consistency checks; hence, the AddonStub consistency checks are being executed on behalf of an add-on that is already executing code and that running state is the primary reason why the AddonStub:New default actions for duplicate add-on start up attempts is to fail the running add-on by using the .lua "error()" messaging interface.
 ## What It Needs
-AddonStub, because it is an add-on stub, does not depend on the existence or absence of any other add-on to perform its standalone add-on start up functions. There should be no "##DependsOn:" or "##OptionalDependsOn:" directives in a legitimate "AddonStub.txt" manifest file.
+AddonStub, because it is an add-on stub, does not depend on the existence or absence of any other add-on to perform its start up functions. There should be no "##DependsOn:" or "##OptionalDependsOn:" directives in a legitimate "AddonStub.txt" manifest file.
 ## History:
-* AddonStub is a descendant of the ESOUI LibStub (r5) add-on which was derived from the World of Warcraft (WoW) LibStub 
-library add-on. See http://www.wowace.com/wiki/LibStub for more information about the WoW LibStub.
+AddonStub is a descendant of the ESOUI LibStub (r5) add-on which was derived from the World of Warcraft (WoW) LibStub 
+library add-on. See http://www.wowace.com/wiki/LibStub for more information about the WoW LibStub. We would like to thank everyone who helped us develop, test, and document the AddonStub add-on.
 * LibStub was developed for World of Warcraft and placed into the Public Domain by members of the WowAce community: Kaelten, Cladhaire, ckknight, Mikk, Ammo, Nevcairiel, and joshborke.
 * LibStub was ported from World of Warcraft and modified for use by Elder Scrolls Online by Seerah.
 * LibStub was maintained, modified and updated to support game loading and other changes by Seerah, and is currently maintained and modified by sirinsidiator.
-* We would like to thank everyone who helped us develop, test, and document this add-on.
 ## API Functions:
 ### Definitions:
-* Duplicate := Any add-on where the addonName in a control entry (e.g. _G["addonName"]) matches the addonName in the code (e.g. "addonName" or MAJOR). AddOnVersion numbers determine what happens next when duplicates are found.
+* Duplicate := Any add-on where the addonName in a control entry (e.g. _G["addonName"]) matches the addonName in the add-on code (e.g. "addonName" or MAJOR). AddOnVersion numbers determine what happens next when duplicates are found.
 * MAJOR := Contains "AddonStub" which is the addonName of this add-on enclosed in quotation marks.
 * MINOR := Contains the AddOnVersion number for this add-on. 
 _Note: This number must exist in the add-on code and it must be the same as the number in the AddOnVersion: directive in the manifest file._
 ### AddonStub:Get( "addonName" )
-If a global control entry for "addonName" exists (e.g. _G[MAJOR]), this function accesses the manifest table data in the control entry to return the values for "addonName" and "addonVersion". _Use this function to detect duplicate start up attempts when the add-on needs to determine whether to discard, fail, or continue executing add-on code._
+If a global control entry for "addonName" exists (e.g. _G[MAJOR]), this function accesses the manifest table data in the control entry to return the values for "addonName" and "addonVersion". _Use this function to detect duplicate start up attempts when your add-on needs to determine whether to discard, fail, or continue executing code._
 #### Input:
 addonName := string, name of the add-on (e.g. "AddonStub"). Between 1 and 64 alphanumeric characters long.
 #### Returns:
-nil, nil := These return values indicate that a global control entry for "addonName" does not exist.
+nil, nil := These return values mean this is the first time the game has loaded "addonName". If you want to detect duplicate load attempts, you should invoke the AddonStub:New API function to create a global control entry for "addonName".
 
-addon, version := These return values indicate that the game is attempting to start up "addonName" again.
-
-* addon := Contains a pointer to the global control entry for "addonName".
-* version := Contains the AddOnVersion number for the duplicate copy of "addonName". The add-on code must decide whether to: 
-     * discard or fail the duplicate (code = control entry).
-     * let the duplicate continue executing (code > control entry).
-     * fail the older version (code < control entry).
+addon, version := These return values indicate that the game has loaded a duplicate of "addonName".
+* addon := Contains a pointer to the global control entry for _G["addonName"].
+* version := Contains the AddOnVersion number for the duplicate. Your add-on code must decide whether to: 
+    * discard or fail the duplicate (code = control entry).
+    * permit the duplicate to continue executing (code > control entry).
+    * fail older, out-of-date duplicates (code < control entry).
 ### AddonStub:New( "addonName", version )
 This function creates new or resets existing global control entries (e.g. _G[MAJOR]) for a given addonName. 
-The function creates new control entries whenever an add-on has never been started before; resets and reloads 
+The function creates new control entries whenever an add-on has never been started up before; resets and reloads 
 existing control entries whenever the AddOnVersion number in MINOR is greater than the AddOnVersion number in the 
-control entry; and fails all other start up attempts.
+control entry; and fails all other duplicate start up attempts.
 #### Input:
 addon := string, name of the add-on (e.g. "AddonStub"). Between 1 and 64 alphanumeric characters long.
 
 version := positive integer between 1 and 2,147,483,647.  There are limited restrictions on the integer value; however, there may be unexpected and/or undesired side-effects if the "version" number is not greater than its predecessor.
 #### Returns:
-nil, nil := These return values indicate that a global control entry for "addonName" already exists. AddonStub refuses
-	to start up add-ons with AddOnVersion numbers that are older than (lesser values) or duplicates of (equal values)
-	the AddOnVersion number in this copy of the add-on code (e.g. MINOR).
+nil, nil := These return values mean that AddonStub refused to start up a duplicate add-on because its AddOnVersion number was older than (lesser values) or a duplicate of (equal values) the AddOnVersion number in the add-on code (e.g. MINOR).
 
-addon, version := These return values indicate that AddonStub has successfully created or updated the control entry 
-	for "addonName".
-* addon := Contains a pointer to the global control entry for "addonName".
-* version := Contains the AddOnVersion number in the control entry for "addonName".
+addon, version := These return values mean that AddonStub successfully created or updated the control entry for "addonName".
+* addon := Contains a pointer to the global control entry for _G["addonName"].
+* version := Contains the AddOnVersion number extracted from the manifest file for "addonName".
 ## Control Entry Layout
 This is an example of a generic AddonStub control entry for any add-on. The contents in the comment fields are my informational asides and opinions.
 ```
 _G["addonName"] = {
 	addOnVersion,                    	-- AddOnVersion from the code (e.g. MINOR)
-	index,					-- Ordinal position of this add-on in the AddOnManager's add-on table
+	apiVersion,				-- Current API version number from the game
+	index,					-- Ordinal position of this entry in the AddOnManager's table of add-ons
 	manifest = {
 		-- These values are returned from API functions
 		fileName,				-- The file/folder/manifest name
@@ -95,11 +90,36 @@ _G["addonName"] = {
 		title,					-- "rawTitle" sans any special characters
 	},
 	-- Fields I wish were retrievable from the manifest file
-	-- OODVersion = AM:GetAPIVersion( i ),			-- The API number from the manifest file...
+	-- OODVersion = AM:GetAPIVersion( i ),			-- The API version number from the manifest file...
 }
 ```
 ## Example
-The code illustrates how the LibMaps stand-alone library add-on uses AddonStub return values to either discard, process or fail start up attempts. The code has chosen to fail all duplicate LibMaps start up attempts because trapping these mistakes is one way to determine who was doing what and when which should give us the why. Your code has the option to use other solutions (e.g. the commented if/else statements) to discard, process, or dispose of duplicate add-on start up attempts.
+This example illustrates how a stand-alone add-on uses AddonStub return values to process valid duplicate start up attempts and to fail all duplicate start up mistakes because trapping them is one way to determine who was doing what and when which should give us the why.
+```
+--[[--------------------------------------------------------------------------------------------------------------------------------
+Same variables for AddonStub as for LibStub except MINOR must match the AddOnVersion number in the manifest.
+----------------------------------------------------------------------------------------------------------------------------------]]
+local MAJOR, MINOR = "addonName", 1
+
+--[[--------------------------------------------------------------------------------------------------------------------------------
+Code to trap and fail duplicate start up attempts.
+----------------------------------------------------------------------------------------------------------------------------------]]
+local addon, version = AddonStub:Get( MAJOR )
+if addon then
+	assert( version < MINOR, "addonName: Add-on is already loaded. Do NOT load addonName multiple times!" )
+end
+
+--[[--------------------------------------------------------------------------------------------------------------------------------
+Code to create new control entries or to update existing control entries for duplicate start up attempts.
+----------------------------------------------------------------------------------------------------------------------------------]]
+local addon, version = AddonStub:New( MAJOR, MINOR )
+assert( addon, "addonName: AddonStub failed to create a control entry!" )
+
+--[[--------------------------------------------------------------------------------------------------------------------------------
+... And add-on initialization continues on from here...
+----------------------------------------------------------------------------------------------------------------------------------]]
+```
+This example illustrates how a stand-alone library add-on uses AddonStub return values to either discard, fail, or process duplicate start up attempts.
 ```
 --[[--------------------------------------------------------------------------------------------------------------------------------
 Local variables shared by multiple functions within this add-on.
@@ -109,28 +129,29 @@ local strformat = string.format
 --[[--------------------------------------------------------------------------------------------------------------------------------
 Same variables for AddonStub as for LibStub except MINOR must match the AddOnVersion number in the manifest.
 ----------------------------------------------------------------------------------------------------------------------------------]]
-local MAJOR, MINOR = "LibMaps", 100
+local MAJOR, MINOR = "addonName", 1
 
 --[[--------------------------------------------------------------------------------------------------------------------------------
-Bootstrap code to trap duplicate start up attempts and to either create or update the control entry for this add-on.
+Code to trap duplicate start up attempts and to: discard start ups for duplicate add-ons; fail start ups for older, 
+out-of-date add-ons; or, to permit start ups for newer, updated add-ons to continue.
 ----------------------------------------------------------------------------------------------------------------------------------]]
 local addon, version = AddonStub:Get( MAJOR )
 if addon then
-	assert( version < MINOR, "LibMaps: Add-on is already loaded. Do NOT load LibMaps multiple times!" )
---	These alternate processing choices discard duplicate add-ons and fail out-of-date add-ons. Newer duplicates are
---	passed on so they can be processed by the "AddonStub:New" API function.
---	if version = MINOR then
---		return
---	elseif version > MINOR
---		error( strformat( "LibMaps:V%q: Will not load older versions of itself!", tostring( version ) ), 2 )
---	end
+	if version = MINOR then
+		return
+	elseif version > MINOR
+		error( strformat( "addonName:V%q: Will not load older versions of itself!", tostring( version ) ), 2 )
+	end
 end
 
+--[[--------------------------------------------------------------------------------------------------------------------------------
+Code to create new control entries or to update existing control entries for duplicate start up attempts.
+----------------------------------------------------------------------------------------------------------------------------------]]
 local addon, version = AddonStub:New( MAJOR, MINOR )
-assert( addon, "LibMaps: AddonStub failed to create a control entry!" )
+assert( addon, "addonName: AddonStub failed to create a control entry!" )
 
 --[[--------------------------------------------------------------------------------------------------------------------------------
-Define local variables and tables including a "defaults" Saved Variables table.
+... And add-on initialization continues on from here...
 ----------------------------------------------------------------------------------------------------------------------------------]]
-... And LibMaps initialization continues on from here...
 ```
+Your add-on code has the option to use either solution, or, you can opt to code something new and entirely different to handle your duplicate add-on start up attempt issues.
