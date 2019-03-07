@@ -7,9 +7,9 @@ AddonStub is a descendant of the ESOUI LibStub(r5) add-on which was derived from
 
 "Standalone" means that AddonStub should not be embedded. Please load only one instance of AddonStub from the "/Addons" directory and use a "##DependsOn: AddonStub" directive in the manifest file for your add-on to instruct the game to verify that a AddonStub exists and is running before the game loads your add-on.
 
-Do NOT embed an AddonStub folder within your add-on!
-
 "Stub" means that AddonStub provides only an interface to help add-ons start up correctly and to prevent accidental attempts to load the same (or older) versions of an add-on multiple times.
+
+Do NOT embed an AddonStub folder within your add-on!
 ## What It Does
 I do not know how accurate the following sentences are because little is written about the add-on loading process in the ESOUI wiki, but it appears that global (i.e. _G) add-on tables come into existence only when the game loads an add-on, any add-on, for your logged in account and character. Add-on tables may exist for other accounts and/or players in the game but add-on tables do not exist for your account nor for your characters until you log in and select a character to play. At this point, the game begins to load the add-on folders and files listed in your "/Addons" directory. See the "AddOnManager" set of API functions in the ESOUI game documentation for more information.
 
@@ -68,33 +68,35 @@ addon, version := These return values mean that AddonStub successfully created o
 * addon := Contains a pointer to the global control entry for _G["addonName"].
 * version := Contains the AddOnVersion number extracted from the manifest file for "addonName".
 ## Control Entry Layout
-This is an example of a generic AddonStub control entry for any add-on. The contents in the comment fields are my informational asides and opinions.
+This is the layout of a generic AddonStub control entry for any add-on. The contents in the comment fields are my informational asides and opinions.
 ```
 _G["addonName"] = {
-	addOnVersion,                    	-- AddOnVersion from the code (e.g. MINOR)
-	apiVersion,				-- Current API version number from the game
-	index,					-- Ordinal position of this entry in the AddOnManager's table of add-ons
+	addOnVersion,              	-- AddOnVersion from the code (e.g. MINOR)
+	apiVersion,					-- Current API version number from the game
+	index,						-- Ordinal position of this entry in the AddOnManager's table of add-ons
 	manifest = {
 		-- These values are returned from API functions
 		fileName,				-- The file/folder/manifest name
 		filePath,				-- User Path to the add-on file/folder (new as of 100026)
 		isEnabled,				-- ESO boolean value
 		loadState,				-- ESO load state (i.e. loaded; not loaded)
-		isOutOfDate,				-- ESO boolean value
+		isOutOfDate,			-- ESO boolean value
+
 		-- These values come from the manifest file directives
-		addOnVersion,				-- From the AddonVersion: directive (new as of 100026)
+		addOnVersion,			-- From the AddonVersion: directive (new as of 100026)
 		rawAuthor,				-- From the Author: directive
 		rawTitle,				-- From the Title: directive
-		description,				-- From the Description: directive
+		description,			-- From the Description: directive
 		author,					-- "rawAuthor" sans any special characters
 		title,					-- "rawTitle" sans any special characters
+		
+		-- Fields I wish were retrievable from the manifest file
+		-- OODVersion = AM:GetAPIVersion( i ),	-- The API version number from the manifest file
 	},
-	-- Fields I wish were retrievable from the manifest file
-	-- OODVersion = AM:GetAPIVersion( i ),			-- The API version number from the manifest file...
 }
 ```
 ## Example
-This example illustrates how a stand-alone add-on uses AddonStub return values to process valid duplicate start up attempts and to fail all duplicate start up mistakes because trapping them is one way to determine who was doing what and when which should give us the why.
+This code illustrates how a stand-alone add-on uses AddonStub return values to process valid duplicate start up attempts and to fail all duplicate start up mistakes because trapping them is one way to determine who was doing what and when which should give us the why.
 ```
 --[[--------------------------------------------------------------------------------------------------------------------------------
 Same variables for AddonStub as for LibStub except MINOR must match the AddOnVersion number in the manifest.
@@ -119,7 +121,7 @@ assert( addon, "addonName: AddonStub failed to create a control entry!" )
 ... And add-on initialization continues on from here...
 ----------------------------------------------------------------------------------------------------------------------------------]]
 ```
-This example illustrates how a stand-alone library add-on uses AddonStub return values to either discard, fail, or process duplicate start up attempts.
+This code illustrates how a stand-alone library add-on uses AddonStub return values to either discard, fail, or process duplicate start up attempts.
 ```
 --[[--------------------------------------------------------------------------------------------------------------------------------
 Local variables shared by multiple functions within this add-on.
