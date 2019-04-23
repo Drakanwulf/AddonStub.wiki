@@ -69,23 +69,23 @@ This is the generic layout of an AddonStub control entry for any add-on. The con
 ```
 _G["addonName"] = {
 	addOnVersion,                    	-- AddOnVersion from the code (e.g. MINOR)
-	apiVersion,							-- Current API version number from the game
-	index,								-- Ordinal position of this add-on in the AddOnManager's add-on table
+	apiVersion,				-- Current API version number from the game
+	index,					-- Ordinal position of this add-on in the AddOnManager's add-on table
 	manifest = {
 		-- These values are returned from API functions
-		fileName,						-- The file/folder/manifest name
-		filePath,						-- User Path to the add-on file/folder (new as of 100026)
-		isEnabled,						-- ESO boolean value
-		loadState,						-- ESO load state (i.e. loaded; not loaded)
+		fileName,					-- The file/folder/manifest name
+		filePath,					-- User Path to the add-on file/folder (new as of 100026)
+		isEnabled,					-- ESO boolean value
+		loadState,					-- ESO load state (i.e. loaded; not loaded)
 		isOutOfDate,					-- ESO boolean value
 
-		-- These values come from the manifest file	directives
+		-- These values come from the manifest file directives
 		addOnVersion,					-- From the AddonVersion: directive (new as of 100026)
-		rawAuthor,						-- From the Author: directive
-		rawTitle,						-- From the Title: directive
+		rawAuthor,					-- From the Author: directive
+		rawTitle,					-- From the Title: directive
 		description,					-- From the Description: directive
-		author,							-- "rawAuthor" sans any special characters
-		title,							-- "rawTitle" sans any special characters
+		author,						-- "rawAuthor" sans any special characters
+		title,						-- "rawTitle" sans any special characters
 
 		-- Fields I wish were retrievable from the manifest file
 		-- OODVersion = AM:GetAPIVersion( i ),		-- The API number from the manifest file
@@ -153,4 +153,4 @@ assert( addon, "addonName: AddonStub failed to create a control entry!" )
 ... And add-on initialization continues on from here...
 ----------------------------------------------------------------------------------------------------------------------------------]]
 ```
-Your add-on code has the option to use a suggested solution or you can opt to code something new and entirely different to handle your duplicate add-on start ups.
+Your add-on code has the option to use a suggested solution or you can opt to code something new and entirely different for your duplicate add-on start ups.
