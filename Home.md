@@ -118,7 +118,7 @@ assert( addon, "addonName: AddonStub failed to create a control entry!" )
 ... And add-on initialization continues on from here...
 ----------------------------------------------------------------------------------------------------------------------------------]]
 ```
-This code illustrates how a stand-alone library add-on uses AddonStub return values to either discard, fail, or process duplicate start up attempts.
+This code illustrates how a stand-alone add-on uses AddonStub return values to either discard, fail, or process duplicate start up attempts.
 ```
 --[[--------------------------------------------------------------------------------------------------------------------------------
 Local variables shared by multiple functions within this add-on.
@@ -131,8 +131,8 @@ Same variables for AddonStub as for LibStub except MINOR must match the AddOnVer
 local MAJOR, MINOR = "addonName", 1
 
 --[[--------------------------------------------------------------------------------------------------------------------------------
-Code to trap duplicate start up attempts and to: discard duplicate add-on start ups; fail older, out-of-date, add-on start 
-ups; or, to permit newer, updated add-on start ups to continue.
+Code to trap duplicate start up attempts and to discard duplicate add-on start ups; fail older, out-of-date, add-on start 
+ups; or, to permit newer, updated add-on start ups to continue executing.
 ----------------------------------------------------------------------------------------------------------------------------------]]
 local addon, version = AddonStub:Get( MAJOR )
 if addon then
@@ -153,4 +153,4 @@ assert( addon, "addonName: AddonStub failed to create a control entry!" )
 ... And add-on initialization continues on from here...
 ----------------------------------------------------------------------------------------------------------------------------------]]
 ```
-Your add-on code has the option to use either suggested solution or, you can opt to code something new and entirely different to handle your duplicate add-on start ups.
+Your add-on code has the option to use a suggested solution or you can opt to code something new and entirely different to handle your duplicate add-on start ups.
