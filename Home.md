@@ -68,7 +68,7 @@ addon, version := These return values mean that AddonStub successfully created o
 This is the generic layout of an AddonStub control entry for any add-on. The contents in the comment fields are my informational asides and opinions.
 ```
 _G["addonName"] = {
-	addOnVersion,                    	-- AddOnVersion from the code (e.g. MINOR)
+	addOnVersion,				-- AddOnVersion from the code (e.g. MINOR)
 	apiVersion,				-- Current API version number from the game
 	index,					-- Ordinal position of this add-on in the AddOnManager's add-on table
 	manifest = {
@@ -79,16 +79,17 @@ _G["addonName"] = {
 		loadState,					-- ESO load state (i.e. loaded; not loaded)
 		isOutOfDate,					-- ESO boolean value
 
+		-- Fields I wish were retrievable from an API function
+		-- OODVersion = GetOODVersion(),		-- The API number from last major API change
+
 		-- These values come from the manifest file directives
 		addOnVersion,					-- From the AddonVersion: directive (new as of 100026)
+		isLibrary,					-- From the IsLibrary: directive (new as of 100027)
 		rawAuthor,					-- From the Author: directive
 		rawTitle,					-- From the Title: directive
 		description,					-- From the Description: directive
 		author,						-- "rawAuthor" sans any special characters
 		title,						-- "rawTitle" sans any special characters
-
-		-- Fields I wish were retrievable from the manifest file
-		-- OODVersion = AM:GetAPIVersion( i ),		-- The API number from the manifest file
 	},
 }
 ```
