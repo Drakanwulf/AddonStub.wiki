@@ -73,23 +73,23 @@ _G["addonName"] = {
 	index,					-- Ordinal position of this add-on in the AddOnManager's add-on table
 	manifest = {
 		-- These values are returned from API functions
-		fileName,					-- The file/folder/manifest name
-		filePath,					-- User Path to the add-on file/folder (new as of 100026)
-		isEnabled,					-- ESO boolean value
-		loadState,					-- ESO load state (i.e. loaded; not loaded)
-		isOutOfDate,					-- ESO boolean value
+		fileName,			-- The file/folder/manifest name
+		filePath,			-- User Path to the add-on file/folder (new as of 100026)
+		isEnabled,			-- ESO boolean value
+		loadState,			-- ESO load state (i.e. loaded; not loaded)
+		isOutOfDate,			-- ESO boolean value
 
 		-- Fields I wish were retrievable from an API function
-		-- OODVersion = GetOODVersion(),		-- The API number from last major API change
+		-- OODVersion = GetOODVersion(),	-- The API number from last major API change
 
 		-- These values come from the manifest file directives
-		addOnVersion,					-- From the AddonVersion: directive (new as of 100026)
-		isLibrary,					-- From the IsLibrary: directive (new as of 100027)
-		rawAuthor,					-- From the Author: directive
-		rawTitle,					-- From the Title: directive
-		description,					-- From the Description: directive
-		author,						-- "rawAuthor" sans any special characters
-		title,						-- "rawTitle" sans any special characters
+		addOnVersion,			-- From the AddonVersion: directive (new as of 100026)
+		isLibrary,			-- From the IsLibrary: directive (new as of 100027)
+		rawAuthor,			-- From the Author: directive
+		rawTitle,			-- From the Title: directive
+		description,			-- From the Description: directive
+		author,				-- "rawAuthor" sans any special characters
+		title,				-- "rawTitle" sans any special characters
 	},
 }
 ```
