@@ -11,7 +11,7 @@ AddonStub is a descendant of the ESOUI LibStub(r5) add-on which was derived from
 
 Do NOT embed an AddonStub folder within your add-on!
 ## What It Does
-I do not know how accurate the following sentences are because little is written about the add-on loading process in the ESOUI wiki, but it appears that global (i.e. _G) add-on tables come into existence only when the game loads an add-on, any add-on, for your logged in account and character. Add-on tables may exist for other accounts and/or players in the game but add-on tables do not exist for your account nor for your characters until you log in and select a character to play. At this point, the game begins to load the add-on folders and files listed in your ".../Addons/" directory. See the "AddOnManager" set of API functions in the ESOUI game documentation for more information.
+I do not know how accurate these following sentences are because little is written about the add-on loading process in the ESOUI wiki but, from my observations, it appears that global (i.e. _G) add-on tables come into existence only when the game loads an add-on, any add-on, for your logged in account and character. Add-on tables may exist for other accounts and/or players in the game but add-on tables do not exist for your account nor for your characters until you log in and select a character to play. At this point, the game begins to load the add-on folders and files listed in your ".../Addons/" directory. See the "AddOnManager" set of API functions in the ESOUI game documentation for more information.
 
 The premise AddonStub bases its decisions upon is the presence or absence of global control entries that AddonStub creates on behalf of the add-ons it starts up (i.e. bootstraps); therefore, any add-on whose addonName (e.g. MAJOR) matches the addonName of a global control entry (e.g. _G[MAJOR]) is, by default, an attempt by the game to load a duplicate of an existing add-on. AddonStub uses the AddOnVersion numbers in the add-on code and from the AddOnVersion: directive in the manifest file to determine what is, or is not, a duplicate.
 
@@ -24,9 +24,9 @@ AddonStub contains bootstrapping code to load itself plus two API functions that
 	* AddonStub:New returns existing control entries and their AddOnVersion numbers whenever it successfully creates new control entries or successfully resets, reloads and updates control entries for duplicate add-ons that are already running.
 * AddonStub builds "manifest" tables for its add-on control entries from their manifest file directives and from data returned by the "AddOnManager" and other game API functions.
 
-What is important to remember is this: The game has already loaded any add-on that invokes AddonStub _before_ AddonStub has performed any of its consistency checks; hence, the AddonStub consistency checks are being executed on behalf of an add-on that is already executing code and that running state is the primary reason why the AddonStub:New default actions for duplicate add-on start up attempts is to fail the running add-on by using the .lua "error()" messaging interface.
+What is important to remember is this: The game has already loaded any add-on that invokes AddonStub _before_ AddonStub has performed any of its consistency checks; therefore, the AddonStub consistency checks are being executed on behalf of an add-on that is already executing code and that running state is the primary reason why the AddonStub:New default actions for duplicate add-on start up attempts is to fail the running duplicate by using the .lua "error()" messaging interface.
 ## What It Needs
-AddonStub, because it is an add-on stub, does not depend on the existence or absence of any other add-on to perform its start up functions; hence, there should be no "##DependsOn:" or "##OptionalDependsOn:" directives in a legitimate "AddonStub.txt" manifest file.
+AddonStub, because it is a stub, does not depend on the existence or absence of any other add-on to perform its start up functions; hence, there should be no "##DependsOn:" or "##OptionalDependsOn:" directives in a legitimate "AddonStub.txt" manifest file.
 ## History:
 AddonStub is a descendant of the ESOUI LibStub (r5) add-on which was derived from the World of Warcraft (WoW) LibStub 
 library add-on. See the [WoW LibStub](http://www.wowace.com) for more information. We would like to thank everyone who helped us develop, test, and document the AddonStub add-on.
@@ -154,4 +154,4 @@ assert( addon, "addonName: AddonStub failed to create a control entry!" )
 ... And add-on initialization continues on from here...
 ----------------------------------------------------------------------------------------------------------------------------------]]
 ```
-Your add-on code has the option to use a suggested solution or you can opt to code something new and entirely different for your duplicate add-on start ups.
+Your add-on code has the option to use a suggested solution or you can opt to code something new and entirely different to accept or discard duplicate start ups.
