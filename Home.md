@@ -73,28 +73,29 @@ _G["addonName"] = {
 	index,					-- Ordinal position of this add-on in the AddOnManager's add-on table
 	manifest = {
 		-- These values are returned from API functions
-		fileName,			-- The file/folder/manifest name
-		filePath,			-- User Path to the add-on file/folder (new as of 100026)
-		isEnabled,			-- ESO boolean value
-		loadState,			-- ESO load state (i.e. loaded; not loaded)
-		isOutOfDate,			-- ESO boolean value
+		fileName,		-- The add-on's folder and file name
+		isEnabled,		-- Boolean value
+		loadState,		-- Load state (i.e. loaded; not loaded)
+		isOutOfDate,		-- Boolean value
 
-		-- Fields I wish were retrievable from an API function
-		-- OODVersion = GetOODVersion(),	-- The API number from last major API change
+		-- These values come from manifest file directives
+		rawAuthor,		-- Raw text including coloring, etc.
+		rawTitle,		-- Raw text including coloring, etc.
+		description,		-- Descriptive text about this add-on
+		author,			-- "rawAuthor" sans special characters
+		title,			-- "rawTitle" sans special characters
 
-		-- These values come from the manifest file directives
-		addOnVersion,			-- From the AddonVersion: directive (new as of 100026)
-		isLibrary,			-- From the IsLibrary: directive (new as of 100027)
-		rawAuthor,			-- From the Author: directive
-		rawTitle,			-- From the Title: directive
-		description,			-- From the Description: directive
-		author,				-- "rawAuthor" sans any special characters
-		title,				-- "rawTitle" sans any special characters
+		-- These values come from new manifest fields as of API 100026
+		addOnVersion,		-- The AddOnVersion: number
+		filePath,		-- Path to the add-on file name
+
+		-- These values come from new manifest fields as of API 100027
+		isLibrary,		-- Boolean value
 	},
 }
 ```
 ## Example
-This code illustrates how a stand-alone add-on uses AddonStub return values to process valid duplicate start up attempts and to fail all duplicate start up mistakes because trapping them is one way to determine who was doing what and when which should give us the why.
+This code illustrates how a stand-alone add-on uses AddonStub return values to process valid duplicate start up attempts and fail duplicate start up mistakes because trapping them is one way to determine who was doing what and when which should give us the why.
 ```
 --[[--------------------------------------------------------------------------------------------------------------------------------
 Same variables for AddonStub as for LibStub except MINOR must match the AddOnVersion number in the manifest.
@@ -132,8 +133,7 @@ Same variables for AddonStub as for LibStub except MINOR must match the AddOnVer
 local MAJOR, MINOR = "addonName", 1
 
 --[[--------------------------------------------------------------------------------------------------------------------------------
-Code to trap duplicate start up attempts and to discard duplicate add-on start ups; fail older, out-of-date, add-on start 
-ups; or, to permit newer, updated add-on start ups to continue executing.
+Code to discard duplicate add-on start ups; fail older, out-of-date, add-on start ups; or, to permit newer, updated add-on start ups to continue executing.
 ----------------------------------------------------------------------------------------------------------------------------------]]
 local addon, version = AddonStub:Get( MAJOR )
 if addon then
