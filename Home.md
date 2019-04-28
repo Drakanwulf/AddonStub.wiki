@@ -8,8 +8,6 @@ AddonStub is a descendant of the ESOUI LibStub(r5) add-on which was derived from
 "Standalone" means that AddonStub should not be embedded. Please load only one instance of AddonStub from the ".../Addons/" directory and use a "##DependsOn: AddonStub" directive in the manifest file for your add-on to instruct the game to verify that a AddonStub exists and is running before the game loads your add-on.
 
 "Stub" means that AddonStub provides only an interface to help add-ons start up correctly and to prevent mistaken attempts to load the same (or older) versions of an add-on multiple times.
-
-Do NOT embed an AddonStub folder within your add-on!
 ## What It Does
 I do not know how accurate these following sentences are because little is written about the add-on loading process in the ESOUI wiki but, from my observations, it appears that global (i.e. _G) add-on tables come into existence only when the game loads an add-on, any add-on, for your logged in account and character. Add-on tables may exist for other accounts and/or players in the game but add-on tables do not exist for your account nor for your characters until you log in and select a character to play. At this point, the game begins to load the add-on folders and files listed in your ".../Addons/" directory. See the "AddOnManager" set of API functions in the ESOUI game documentation for more information.
 
