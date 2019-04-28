@@ -65,7 +65,7 @@ addon, version := These return values mean that AddonStub successfully created o
 * addon := Contains a pointer to the global control entry for _G["addonName"].
 * version := Contains the AddOnVersion number extracted from the manifest file for "addonName".
 ## Control Entry Layout
-This is the generic layout of an AddonStub control entry for any add-on. The contents in the comment fields are my informational asides and opinions.
+This is the generic layout of an AddonStub control entry for any add-on. The comments are my informational asides and opinions.
 ```
 _G["addonName"] = {
 	addOnVersion,				-- AddOnVersion from the code (e.g. MINOR)
